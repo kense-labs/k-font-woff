@@ -1,9 +1,35 @@
 # k-font-woff
 
-**规划中 · Planned** · K1283 · P2 · [MIT](LICENSE)
+K1283 · 网页字体封装 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
-K 语言的网页字体封装库，属于「用户界面 / 字体与排版」。当前提供设计和验收计划，尚无可导入实现或已通过的测试。
+WOFF/WOFF2 网页字体容器头解析与完整性校验器，识别魔数 `wOFF`/`wOF2` 并验证目录表数与解压后长度上限。
 
-[独立设计](DESIGN.md) · [接口规划](API.md) · [验收用例](ACCEPTANCE.md) · [同领域清单](https://github.com/kense-labs/kense/tree/main/ecosystem/tracks/font.md) · [生态主仓库](https://github.com/kense-labs/kense/tree/main/ecosystem)
+## 架构与安装
 
-This is a proposed K library. No runtime or release is available yet.
+根门面 [`font_woff.k`](font_woff.k) 暴露公开类型与 API，核心实现隔离在 [`internal/`](internal/) 目录。
+
+在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import font_woff;`：
+
+```sh
+k add kense-labs/k-font-woff --version "^0.1.0"
+k lock
+k audit
+```
+
+## 本地验证与版本演进
+
+[实现](font_woff.k) · [端到端测试](tests/e2e.k) · [形式化验证与反例](verification/README.md) · [变更日志](CHANGELOG.md)
+
+```sh
+k task ci
+# 或分步执行：
+k install --locked --offline
+k test --locked --offline
+k verify
+k build --locked --offline
+k publish --dry-run
+```
+
+验证域：魔数签名、表数量与容器字节长度共 40 组 WOFF 头解码验证。
+
+[设计](DESIGN.md)、[接口草案](API.md)与[验收规划](ACCEPTANCE.md)保留立项约定；版本演进遵循 [SemVer 2.0.0](https://github.com/kense-labs/kense/blob/main/ecosystem/VERSIONING.md)。
