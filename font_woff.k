@@ -1,7 +1,7 @@
 namespace font_woff;
 
 import std;
-import .internal.core;
+import .internal.font_woff_core;
 
 struct WoffHeader {
     ok:         bool = false,
@@ -19,7 +19,7 @@ fn woff_diagnostic(rc: i64) -> const u8[:] {
 }
 
 fn decode_font(magic: const u8[:], num_tables: i64, compressed_size: i64, orig_size: i64) -> WoffHeader {
-    let version = core::detect_woff_version(magic);
+    let version = font_woff_core::detect_woff_version(magic);
     if version == 0 {
         return WoffHeader { ok: false, rc: 1, .. };
     }

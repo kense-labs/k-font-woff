@@ -1,4 +1,4 @@
-namespace core;
+namespace font_woff_core;
 
 fn detect_woff_version(hdr: const u8[:]) -> i64 {
     if hdr.len < 4 { return 0; }
