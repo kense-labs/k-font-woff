@@ -1,0 +1,8 @@
+{
+  "scope": "WOFF/WOFF2 网页字体容器头解析与完整性校验器，识别魔数 `wOFF`/`wOF2` 并验证目录表数与解压后长度上限。",
+  "domain": "魔数签名、表数量与容器字节长度共 40 组 WOFF 头解码验证。",
+  "mutant": [
+    "    if version == 0 {",
+    "    if false {"
+  ]
+}
